@@ -1,0 +1,1238 @@
+{
+ "note": "Closed-world registry plus validated dynamic templates. Executor only navigates to listed URLs or template URLs it generated and validated itself; model cannot invent arbitrary URLs. expansion routes/templates are verified:false until live evidence on Abdullah's Mac (google_calendar verified live Dec 20, 2026 (قوس): done with Calendar evidence); they are active for direct tasks but only in the optional expansion batch group, never the default core batch.",
+ "routes": [
+  {
+   "depth": 2,
+   "home": false,
+   "id": "x_followers",
+   "intents": [
+    "new followers",
+    "who follows me",
+    "follower list",
+    "check my followers",
+    "my followers",
+    "followers list",
+    "recent followers"
+   ],
+   "read_target": "first follower names/usernames in list (no count on this page)",
+   "url": "https://x.com/AKhodadad/followers",
+   "verify": {
+    "dom_selector": "[data-testid='UserCell']",
+    "url_regex": "^https://x\\.com/AKhodadad/followers/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 1,
+   "home": false,
+   "id": "x_profile",
+   "intents": [
+    "how many followers",
+    "follower count",
+    "followers count",
+    "my profile",
+    "x profile",
+    "how many people follow me"
+   ],
+   "read_target": "'N Followers' and 'N Following' counts in profile header",
+   "url": "https://x.com/AKhodadad",
+   "verify": {
+    "dom_selector": "a[href$='/followers']",
+    "url_regex": "^https://x\\.com/AKhodadad/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 1,
+   "home": false,
+   "id": "x_notifications",
+   "intents": [
+    "notifications",
+    "x notifications",
+    "alerts on x"
+   ],
+   "read_target": "newest notification text",
+   "url": "https://x.com/notifications",
+   "verify": {
+    "dom_selector": "[data-testid='cellInnerDiv']",
+    "url_regex": "^https://x\\.com/notifications/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "x_mentions",
+   "intents": [
+    "mentions",
+    "who mentioned me",
+    "replies to me"
+   ],
+   "read_target": "newest mention text",
+   "url": "https://x.com/notifications/mentions",
+   "verify": {
+    "dom_selector": "[data-testid='cellInnerDiv']",
+    "url_regex": "^https://x\\.com/notifications/mentions/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 0,
+   "home": true,
+   "id": "x_home",
+   "intents": [
+    "x home",
+    "timeline",
+    "for you feed",
+    "x feed"
+   ],
+   "read_target": null,
+   "url": "https://x.com/home",
+   "verify": {
+    "dom_selector": "[data-testid='primaryColumn']",
+    "url_regex": "^https://x\\.com/home/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 3,
+   "home": false,
+   "id": "facebook_subscriptions",
+   "intents": [
+    "fan subscriptions",
+    "facebook subscriptions",
+    "turn off subscriptions",
+    "fans subscribe",
+    "subscription settings"
+   ],
+   "read_target": "subscriptions status text (Available to set up vs active)",
+   "url": "https://www.facebook.com/professional_dashboard/monetization/subscriptions",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "facebook\\.com/professional_dashboard/monetization/subscriptions",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "facebook_monetization",
+   "intents": [
+    "monetization",
+    "facebook earnings",
+    "professional dashboard monetization"
+   ],
+   "read_target": "monetization status text",
+   "url": "https://www.facebook.com/professional_dashboard/monetization",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "facebook\\.com/professional_dashboard/monetization/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 0,
+   "home": true,
+   "id": "facebook_home",
+   "intents": [
+    "facebook home",
+    "facebook feed"
+   ],
+   "read_target": null,
+   "url": "https://www.facebook.com/",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.facebook\\.com/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "gmail_filters",
+   "intents": [
+    "gmail filter",
+    "gmail filters",
+    "create filter",
+    "filter settings",
+    "block sender",
+    "mail filter",
+    "filter for"
+   ],
+   "read_target": "existing filters list",
+   "url": "https://mail.google.com/mail/u/0/#settings/filters",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "mail\\.google\\.com/mail/u/0/#settings/filters",
+    "verified": false
+   }
+  },
+  {
+   "depth": 0,
+   "home": true,
+   "id": "gmail_inbox",
+   "intents": [
+    "gmail inbox",
+    "my email",
+    "check email",
+    "inbox"
+   ],
+   "read_target": "inbox count and first sender/subject rows",
+   "url": "https://mail.google.com/mail/u/0/#inbox",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "mail\\.google\\.com/mail/u/0/#inbox",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "sam_entities",
+   "intents": [
+    "sam entities",
+    "sam.gov entities",
+    "entity registration",
+    "allsee sam",
+    "sam workspace",
+    "entity validation"
+   ],
+   "read_target": "entity status text",
+   "url": "https://sam.gov/workspace/em/entities",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "sam\\.gov/workspace/em/entities",
+    "verified": false
+   }
+  },
+  {
+   "depth": 0,
+   "home": true,
+   "id": "sam_home",
+   "intents": [
+    "sam home",
+    "sam.gov home"
+   ],
+   "read_target": null,
+   "url": "https://sam.gov/",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://sam\\.gov/?$",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "openrouter_keys",
+   "intents": [
+    "openrouter keys",
+    "openrouter api keys",
+    "api keys openrouter"
+   ],
+   "read_target": "key names and masked suffix only, never key values",
+   "url": "https://openrouter.ai/settings/keys",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "openrouter\\.ai/(?:settings/keys|workspaces/[^/]+/keys)\\b",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "openrouter_credits",
+   "intents": [
+    "openrouter credits",
+    "openrouter balance"
+   ],
+   "read_target": "balance / credits $ amounts",
+   "url": "https://openrouter.ai/settings/credits",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "openrouter\\.ai/(?:settings/credits|workspaces/[^/]+/credits)\\b",
+    "verified": false
+   }
+  },
+  {
+   "depth": 2,
+   "home": false,
+   "id": "github_mlx_lm",
+   "intents": [
+    "mlx-lm",
+    "mlx lm repo",
+    "mlx github"
+   ],
+   "read_target": "repo owner/name, description, stars/forks, README heading",
+   "url": "https://github.com/ml-explore/mlx-lm",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://github\\.com/ml-explore/mlx-lm/?$",
+    "verified": true
+   }
+  },
+  {
+   "id": "google_calendar",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "google calendar",
+    "my calendar",
+    "calendar events",
+    "open calendar"
+   ],
+   "url": "https://calendar.google.com/calendar/u/0/r",
+   "read_target": "calendar view title and visible event text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open google calendar",
+   "evidence_keywords": [
+    "calendar",
+    "event",
+    "today"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://calendar\\.google\\.com/calendar/u/0/r/?(?:[?#].*)?$",
+    "verified": true
+   },
+   "verified_live": "Dec 20, 2026 (قوس): done, Google Calendar evidence captured live"
+  },
+  {
+   "id": "google_drive",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "google drive",
+    "my drive",
+    "drive files",
+    "open drive"
+   ],
+   "url": "https://drive.google.com/drive/u/0/my-drive",
+   "read_target": "My Drive file/folder names",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open google drive",
+   "evidence_keywords": [
+    "my drive",
+    "drive",
+    "folder",
+    "file"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://drive\\.google\\.com/drive/u/0/my\\-drive/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "google_docs",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "google docs",
+    "my docs",
+    "open docs",
+    "documents list"
+   ],
+   "url": "https://docs.google.com/document/u/0/",
+   "read_target": "Docs home document titles",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open google docs",
+   "evidence_keywords": [
+    "docs",
+    "document",
+    "recent"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://docs\\.google\\.com/document/u/0/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "godaddy_domains",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "godaddy domains",
+    "my domains godaddy",
+    "domain portfolio",
+    "parasto domain godaddy"
+   ],
+   "url": "https://dcc.godaddy.com/control/portfolio",
+   "read_target": "domain names and renewal/expiry text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open godaddy domains",
+   "evidence_keywords": [
+    "domain",
+    "expires",
+    "renew",
+    "portfolio"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://dcc\\.godaddy\\.com/control/portfolio/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "godaddy_products",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "godaddy products",
+    "godaddy email",
+    "parasto email godaddy",
+    "my godaddy products"
+   ],
+   "url": "https://account.godaddy.com/products",
+   "read_target": "GoDaddy products/email mailbox text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open godaddy products",
+   "evidence_keywords": [
+    "products",
+    "email",
+    "microsoft 365",
+    "mailbox"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://account\\.godaddy\\.com/products/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "stripe_payments",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "stripe payments",
+    "stripe dashboard",
+    "parasto stripe payments"
+   ],
+   "url": "https://dashboard.stripe.com/payments",
+   "read_target": "Stripe payments list/status text (amounts only as captured)",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open stripe payments",
+   "evidence_keywords": [
+    "payments",
+    "payment",
+    "succeeded",
+    "amount"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://dashboard\\.stripe\\.com/payments/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "stripe_payouts",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "stripe payouts",
+    "stripe payout status",
+    "parasto payouts"
+   ],
+   "url": "https://dashboard.stripe.com/payouts",
+   "read_target": "Stripe payouts status text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open stripe payouts",
+   "evidence_keywords": [
+    "payouts",
+    "payout",
+    "paid",
+    "bank"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://dashboard\\.stripe\\.com/payouts/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "supabase_projects",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "supabase projects",
+    "supabase dashboard",
+    "my supabase"
+   ],
+   "url": "https://supabase.com/dashboard/projects",
+   "read_target": "Supabase project names/status",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open supabase projects",
+   "evidence_keywords": [
+    "projects",
+    "project",
+    "supabase"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://supabase\\.com/dashboard/projects/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "render_dashboard",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "render dashboard",
+    "my render services",
+    "render deploys"
+   ],
+   "url": "https://dashboard.render.com/",
+   "read_target": "Render service names/deploy status",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open render dashboard",
+   "evidence_keywords": [
+    "services",
+    "deploy",
+    "render",
+    "web service"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://dashboard\\.render\\.com/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "vercel_dashboard",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "vercel dashboard",
+    "my vercel projects",
+    "vercel deploys"
+   ],
+   "url": "https://vercel.com/dashboard",
+   "read_target": "Vercel project names/deployment status",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open vercel dashboard",
+   "evidence_keywords": [
+    "projects",
+    "deployment",
+    "vercel"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://vercel\\.com/dashboard/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "cloudflare_dashboard",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "cloudflare dashboard",
+    "cloudflare dns",
+    "parasto dns cloudflare"
+   ],
+   "url": "https://dash.cloudflare.com/",
+   "read_target": "Cloudflare account/domain list text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open cloudflare dashboard",
+   "evidence_keywords": [
+    "cloudflare",
+    "domains",
+    "dns",
+    "account"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://dash\\.cloudflare\\.com/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "apple_developer_account",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "apple developer account",
+    "apple developer",
+    "developer account apple"
+   ],
+   "url": "https://developer.apple.com/account/",
+   "read_target": "Apple Developer account/membership text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open apple developer account",
+   "evidence_keywords": [
+    "account",
+    "membership",
+    "developer",
+    "certificates"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://developer\\.apple\\.com/account/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "app_store_connect_apps",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "app store connect",
+    "my apps app store",
+    "parasto app store connect"
+   ],
+   "url": "https://appstoreconnect.apple.com/apps",
+   "read_target": "App Store Connect app names/status",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open app store connect apps",
+   "evidence_keywords": [
+    "apps",
+    "app store connect",
+    "version",
+    "status"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://appstoreconnect\\.apple\\.com/apps/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "google_play_console",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "google play console",
+    "play console",
+    "parasto google play console"
+   ],
+   "url": "https://play.google.com/console/",
+   "read_target": "Play Console app names/status",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open google play console",
+   "evidence_keywords": [
+    "play console",
+    "apps",
+    "release",
+    "dashboard"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://play\\.google\\.com/console/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "huggingface_tokens",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "hugging face tokens",
+    "huggingface tokens",
+    "hf tokens"
+   ],
+   "url": "https://huggingface.co/settings/tokens",
+   "read_target": "Hugging Face token names only, never token values",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open hugging face tokens",
+   "evidence_keywords": [
+    "access tokens",
+    "tokens",
+    "token"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://huggingface\\.co/settings/tokens/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "venice_api_settings",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "venice api settings",
+    "venice api keys",
+    "venice balance",
+    "venice settings"
+   ],
+   "url": "https://venice.ai/settings/api",
+   "read_target": "Venice API key names/balance text, never key values",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open venice api settings",
+   "evidence_keywords": [
+    "api",
+    "keys",
+    "balance",
+    "credits",
+    "venice"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://venice\\.ai/settings/api/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "grants_search",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "grants.gov search",
+    "search grants",
+    "grant opportunities"
+   ],
+   "url": "https://www.grants.gov/search-grants",
+   "read_target": "Grants.gov search/opportunity text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open grants.gov search",
+   "evidence_keywords": [
+    "grants",
+    "opportunity",
+    "search",
+    "funding"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.grants\\.gov/search\\-grants/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "grants_workspace",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "grants.gov workspace",
+    "my grants workspace",
+    "grants applications"
+   ],
+   "url": "https://www.grants.gov/workspace",
+   "read_target": "Grants.gov workspace/application text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open grants.gov workspace",
+   "evidence_keywords": [
+    "workspace",
+    "applications",
+    "grants"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.grants\\.gov/workspace/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "login_gov_account",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "login.gov account",
+    "my login.gov"
+   ],
+   "url": "https://secure.login.gov/account",
+   "read_target": "Login.gov account page text (never codes/passwords)",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open login.gov account",
+   "evidence_keywords": [
+    "login.gov",
+    "account",
+    "authentication",
+    "email"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://secure\\.login\\.gov/account/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "usa_gov",
+   "depth": 0,
+   "home": false,
+   "intents": [
+    "usa.gov",
+    "us government services",
+    "federal services usa.gov"
+   ],
+   "url": "https://www.usa.gov/",
+   "read_target": "USA.gov services/topic text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open usa.gov",
+   "evidence_keywords": [
+    "usa.gov",
+    "government",
+    "services",
+    "benefits"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.usa\\.gov/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "irs_online_account",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "irs online account",
+    "my irs account",
+    "irs account"
+   ],
+   "url": "https://www.irs.gov/payments/your-online-account",
+   "read_target": "IRS online account sign-in/account text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open irs online account",
+   "evidence_keywords": [
+    "irs",
+    "online account",
+    "tax",
+    "balance"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.irs\\.gov/payments/your\\-online\\-account/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "irs_refunds",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "irs refund",
+    "tax refund status",
+    "where is my refund"
+   ],
+   "url": "https://www.irs.gov/refunds",
+   "read_target": "IRS refund status text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open irs refunds",
+   "evidence_keywords": [
+    "refund",
+    "irs",
+    "tax return"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.irs\\.gov/refunds/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "uscis_account",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "uscis account",
+    "my uscis",
+    "uscis online account"
+   ],
+   "url": "https://my.uscis.gov/account",
+   "read_target": "USCIS account/case text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open uscis account",
+   "evidence_keywords": [
+    "uscis",
+    "account",
+    "case"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://my\\.uscis\\.gov/account/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "uscis_case_status",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "uscis case status",
+    "check uscis case"
+   ],
+   "url": "https://egov.uscis.gov/casestatus/",
+   "read_target": "USCIS case-status form/result text (receipt number entered by user only)",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open uscis case status",
+   "evidence_keywords": [
+    "case status",
+    "receipt",
+    "uscis"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://egov\\.uscis\\.gov/casestatus/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "va_dmv",
+   "depth": 0,
+   "home": false,
+   "intents": [
+    "virginia dmv",
+    "va dmv",
+    "dmv virginia"
+   ],
+   "url": "https://www.dmv.virginia.gov/",
+   "read_target": "Virginia DMV services text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open virginia dmv",
+   "evidence_keywords": [
+    "dmv",
+    "virginia",
+    "license",
+    "registration"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.dmv\\.virginia\\.gov/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "va_dmv_online",
+   "depth": 1,
+   "home": false,
+   "intents": [
+    "dmv online services",
+    "virginia dmv online",
+    "renew license virginia dmv"
+   ],
+   "url": "https://www.dmv.virginia.gov/online-services",
+   "read_target": "VA DMV online services list",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open virginia dmv online services",
+   "evidence_keywords": [
+    "online services",
+    "dmv",
+    "renew",
+    "license"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.dmv\\.virginia\\.gov/online\\-services/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "fairfax_county",
+   "depth": 0,
+   "home": false,
+   "intents": [
+    "fairfax county",
+    "fairfax county services"
+   ],
+   "url": "https://www.fairfaxcounty.gov/",
+   "read_target": "Fairfax County services/news text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open fairfax county",
+   "evidence_keywords": [
+    "fairfax county",
+    "services",
+    "county"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.fairfaxcounty\\.gov/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "geico_home",
+   "depth": 0,
+   "home": false,
+   "intents": [
+    "geico",
+    "geico policy",
+    "my geico insurance"
+   ],
+   "url": "https://www.geico.com/",
+   "read_target": "GEICO sign-in/policy text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open geico",
+   "evidence_keywords": [
+    "geico",
+    "policy",
+    "insurance",
+    "auto"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.geico\\.com/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "amazon_orders",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "amazon orders",
+    "my amazon orders",
+    "order history amazon"
+   ],
+   "url": "https://www.amazon.com/gp/your-account/order-history",
+   "read_target": "Amazon order history items/dates",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open amazon orders",
+   "evidence_keywords": [
+    "orders",
+    "order",
+    "delivered",
+    "buy again"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.amazon\\.com/gp/your\\-account/order\\-history/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "amazon_prime",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "amazon prime",
+    "prime membership",
+    "cancel amazon prime"
+   ],
+   "url": "https://www.amazon.com/gp/primecentral",
+   "read_target": "Prime membership status/renewal text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open amazon prime",
+   "evidence_keywords": [
+    "prime",
+    "membership",
+    "renew",
+    "benefits"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://www\\.amazon\\.com/gp/primecentral/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "elevenlabs_subscription",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "elevenlabs subscription",
+    "elevenlabs billing",
+    "cancel elevenlabs"
+   ],
+   "url": "https://elevenlabs.io/app/subscription",
+   "read_target": "ElevenLabs subscription/plan text",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open elevenlabs subscription",
+   "evidence_keywords": [
+    "subscription",
+    "plan",
+    "billing",
+    "elevenlabs"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://elevenlabs\\.io/app/subscription/?(?:[?#].*)?$",
+    "verified": false
+   }
+  },
+  {
+   "id": "elevenlabs_api_keys",
+   "depth": 2,
+   "home": false,
+   "intents": [
+    "elevenlabs api keys",
+    "elevenlabs keys"
+   ],
+   "url": "https://elevenlabs.io/app/settings/api-keys",
+   "read_target": "ElevenLabs API key names only, never key values",
+   "group": "expansion",
+   "batch_group": "expansion",
+   "batch_task": "open elevenlabs api keys",
+   "evidence_keywords": [
+    "api keys",
+    "keys",
+    "elevenlabs"
+   ],
+   "approval": "read-only navigation; any pay/cancel/renew/delete/submit/change needs explicit approval naming exact action and destination",
+   "verify": {
+    "dom_selector": null,
+    "url_regex": "^https://elevenlabs\\.io/app/settings/api\\-keys/?(?:[?#].*)?$",
+    "verified": false
+   }
+  }
+ ],
+ "version": "2026-12-20-v11",
+ "templates": [
+  {
+   "id": "gmail_search",
+   "host": "mail.google.com",
+   "path": "/mail/u/0/",
+   "fragment_prefix": "search/",
+   "operators": [
+    "to",
+    "from",
+    "subject",
+    "about"
+   ],
+   "read_target": "Gmail search result count and first sender/subject lines"
+  },
+  {
+   "id": "x_search",
+   "host": "x.com",
+   "path": "/search",
+   "query_param": "q",
+   "read_target": "X search result handles/post text"
+  },
+  {
+   "id": "github_search",
+   "host": "github.com",
+   "path": "/search",
+   "query_param": "q",
+   "fixed_query": {
+    "type": "repositories"
+   },
+   "read_target": "GitHub repository search results"
+  },
+  {
+   "id": "github_repo",
+   "host": "github.com",
+   "path": "/{owner}/{repo}",
+   "read_target": "repository title/description"
+  },
+  {
+   "id": "wikipedia_search",
+   "host": "en.wikipedia.org",
+   "path": "/w/index.php",
+   "query_param": "search",
+   "read_target": "Wikipedia search results/article title"
+  },
+  {
+   "id": "wordpress_search",
+   "host": "wordpress.com",
+   "path": "/read/search",
+   "query_param": "q",
+   "read_target": "WordPress.com reader search results"
+  },
+  {
+   "id": "joomla_extensions_search",
+   "host": "extensions.joomla.org",
+   "path": "/search/",
+   "query_param": "q",
+   "read_target": "Joomla extensions search results"
+  },
+  {
+   "id": "instagram_profile",
+   "host": "www.instagram.com",
+   "path": "/{username}/",
+   "read_target": "Instagram profile name/posts/follower counts"
+  },
+  {
+   "id": "instagram_search",
+   "host": "www.instagram.com",
+   "path": "/explore/search/keyword/",
+   "query_param": "q",
+   "read_target": "Instagram search results"
+  },
+  {
+   "id": "threads_profile",
+   "host": "www.threads.net",
+   "path": "/@{username}",
+   "read_target": "Threads profile name/posts/follower counts"
+  },
+  {
+   "id": "threads_search",
+   "host": "www.threads.net",
+   "path": "/search",
+   "query_param": "q",
+   "read_target": "Threads search results"
+  },
+  {
+   "id": "tiktok_profile",
+   "host": "www.tiktok.com",
+   "path": "/@{username}",
+   "read_target": "TikTok profile name/videos/follower counts"
+  },
+  {
+   "id": "tiktok_search",
+   "host": "www.tiktok.com",
+   "path": "/search",
+   "query_param": "q",
+   "read_target": "TikTok search results"
+  },
+  {
+   "id": "huggingface_models_search",
+   "host": "huggingface.co",
+   "path": "/models",
+   "query_param": "search",
+   "read_target": "Hugging Face model search results"
+  }
+ ]
+}
